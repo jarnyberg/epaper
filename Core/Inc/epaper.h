@@ -6,3 +6,4 @@
 
 void EPD_Init(void);
 void createAndSendTestPattern();
+void testPattern2();

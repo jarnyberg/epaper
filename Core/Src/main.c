@@ -349,6 +349,7 @@ void startEpaperTask(void const * argument)
   /* USER CODE BEGIN 5 */
   EPD_Init();
   createAndSendTestPattern();
+  // testPattern2();
   /* Infinite loop */
   
   for(;;)

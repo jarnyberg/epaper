@@ -1,4 +1,5 @@
 #include "epaper.h"
+#include "GUI_Paint.h"
 
 static uint8_t buffer[EPD_ARRAY];
 
@@ -91,4 +92,23 @@ void createAndSendTestPattern()
 		EPD_W21_WriteDATA(buffer[i]);
 	}
 	EPD_Update();
+}
+
+void testPattern2()
+{
+    Paint_NewImage(buffer, EPD_WIDTH, EPD_HEIGHT, ROTATE_0, BLACK);
+    Paint_SelectImage(buffer);
+
+    Paint_DrawRectangle(50,50,750,350,BLACK,0,DOT_PIXEL_DFT);
+    HAL_Delay(10);
+
+    char* name = "Beanie";
+    Paint_DrawString_EN(80,200,name,&Font20,WHITE,BLACK);
+    HAL_Delay(10);
+    EPD_W21_WriteCMD(0x13);
+    for (int i = 0; i < EPD_ARRAY; i++){
+        EPD_W21_WriteDATA(buffer[i]);
+    }
+    EPD_Update();
+
 }
