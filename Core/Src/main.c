@@ -348,10 +348,12 @@ void startEpaperTask(void const * argument)
 {
   /* USER CODE BEGIN 5 */
   EPD_Init();
+  createAndSendTestPattern();
   /* Infinite loop */
+  
   for(;;)
   {
-    createAndSendTestPattern();
+    
     osDelay(100);
   }
   /* USER CODE END 5 */

@@ -1,18 +1,14 @@
 #include "epaper.h"
 
-#define EPD_WIDTH   800 
-#define EPD_HEIGHT  480
-#define EPD_ARRAY  EPD_WIDTH*EPD_HEIGHT/8 
-
 static uint8_t buffer[EPD_ARRAY];
 
 //Busy function
 void lcd_chkstatus(void)
 { 
-//   while(1)
-//   {	 //=0 BUSY
-//      if(HAL_GPIO_ReadPin(BUSY_GPIO_Port, BUSY_Pin) == 1) break;
-//   }  
+  while(1)
+  {	 //=0 BUSY
+     if(HAL_GPIO_ReadPin(BUSY_GPIO_Port, BUSY_Pin) == 1) break;
+  }  
 }
 
 // Full screen update initialization
@@ -37,7 +33,7 @@ void EPD_Init(void)
 	EPD_W21_WriteDATA (0x17);	
 
 	EPD_W21_WriteCMD(0x04); //POWER ON
-	HAL_Delay(100);  
+	HAL_Delay(5);  
 	lcd_chkstatus();        //waiting for the electronic paper IC to release the idle signal
 
 	EPD_W21_WriteCMD(0X00);			//PANNEL SETTING
@@ -48,6 +44,10 @@ void EPD_Init(void)
 	EPD_W21_WriteDATA (0x20);
 	EPD_W21_WriteDATA (0x01);		//gate 480
 	EPD_W21_WriteDATA (0xE0);  
+
+    // // Data entry mode
+    // EPD_W21_WriteCMD(0x11);
+    // EPD_W21_WriteDATA(0x03);
 
 	EPD_W21_WriteCMD(0X15);		
 	EPD_W21_WriteDATA(0x00);		
@@ -69,6 +69,13 @@ void EPD_Update(void)
 	lcd_chkstatus();          //waiting for the electronic paper IC to release the idle signal
 }
 
+static void EPD_WriteOldImage(uint8_t color)
+{
+    EPD_W21_WriteCMD(0x10);
+    for(uint32_t i = 0; i < EPD_ARRAY; i++)
+        EPD_W21_WriteDATA(color);
+}
+
 void createAndSendTestPattern()
 { 
 	uint32_t i;
@@ -76,6 +83,8 @@ void createAndSendTestPattern()
     {
         buffer[i] = 0xFF;
     }
+    // EPD_WriteOldImage(0xFF); // white background
+
 	EPD_W21_WriteCMD(0x13);
 	for(i = 0; i < EPD_ARRAY; i++)
 	{
