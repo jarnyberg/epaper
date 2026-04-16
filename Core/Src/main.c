@@ -341,8 +341,8 @@ static void MX_GPIO_Init(void)
 void startEpaperTask(void const * argument)
 {
   /* USER CODE BEGIN 5 */
-  EPD_Init();
-  createAndSendTestPattern();
+  // EPD_Init();
+  // createAndSendTestPattern();
   // testPattern2();
   /* Infinite loop */
   
@@ -366,15 +366,15 @@ void StartIdleTask(void const * argument)
   /* USER CODE BEGIN StartIdleTask */
   static uint32_t lastHeartbeatUpdate = 0;
   HAL_GPIO_WritePin(MCU_HEART_GPIO_Port, MCU_HEART_Pin, GPIO_PIN_SET);
-  HAL_GPIO_WritePin(MCU_FAULT_GPIO_Port, MCU_FAULT_Pin, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(MCU_FAULT_GPIO_Port, MCU_FAULT_Pin, GPIO_PIN_RESET);
   /* Infinite loop */
   for(;;)
   {
-    // if(HAL_GetTick() - lastHeartbeatUpdate > 500)
-    // {
-    //     lastHeartbeatUpdate = HAL_GetTick();
-    //     HAL_GPIO_TogglePin(MCU_HEART_GPIO_Port, MCU_HEART_Pin);
-    // }
+    if(HAL_GetTick() - lastHeartbeatUpdate > 500)
+    {
+        lastHeartbeatUpdate = HAL_GetTick();
+        HAL_GPIO_TogglePin(MCU_HEART_GPIO_Port, MCU_HEART_Pin);
+    }
     osDelay(100);
   }
   /* USER CODE END StartIdleTask */
