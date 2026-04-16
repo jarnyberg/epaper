@@ -8,16 +8,16 @@ void lcd_chkstatus(void)
 { 
   while(1)
   {	 //=0 BUSY
-     if(HAL_GPIO_ReadPin(BUSY_GPIO_Port, BUSY_Pin) == 1) break;
+     if(HAL_GPIO_ReadPin(EPAP_BUSY_GPIO_Port, EPAP_BUSY_Pin) == 1) break;
   }  
 }
 
 // Full screen update initialization
 void EPD_Init(void)
 {
-    HAL_GPIO_WritePin(RST_GPIO_Port, RST_Pin, GPIO_PIN_RESET); // Module reset
+    HAL_GPIO_WritePin(EPAP_RST_GPIO_Port, EPAP_BUSY_Pin, GPIO_PIN_RESET); // Module reset
     HAL_Delay(10); // At least 10 ms delay
-    HAL_GPIO_WritePin(RST_GPIO_Port, RST_Pin, GPIO_PIN_SET);
+    HAL_GPIO_WritePin(EPAP_RST_GPIO_Port, EPAP_RST_Pin, GPIO_PIN_SET);
     HAL_Delay(10); // At least 10 ms delay
 
 	EPD_W21_WriteCMD(0x01);			//POWER SETTING
